@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Boş ya da kesik gelen ham yanıtlar; hata ayıklama içindir, adım yeniden çalıştırılınca yenilenir
+ciktilar/atlanan.jsonl
+
+# Uzun çalıştırmaların geçici günlükleri
+ciktilar/.*.log
+
+# Claude masaüstü uygulamasının yerel önizleme ayarı
+.claude/
