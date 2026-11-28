@@ -14,12 +14,12 @@ Sorulan soru şuydu: bir dil modeli resmî bir paragrafı sadeleştirirken bilgi
 | "Çok zor" düzeyindeki metin sayısı | 22 → 5; hiçbir metin "kolay" düzeyine çıkmadı |
 | Clef'e göre sade metinde korunan bilgi maddesi | 137 / 139 |
 | Clef'e göre sade metne eklenmiş bilgi maddesi | 1 / 135 |
-| Asistanın okumasına göre anlam korunmuş mu | evet 25, kısmen 5, hayır 0 |
-| Clef'in ve asistanın sorunlu bulduğu çiftlerin kesişimi | 0 (Clef 3 çift, asistan 5 çift) |
+| Yapay zekâ asistanının okumasına göre anlam korunmuş mu (insan denetimi değil) | evet 25, kısmen 5, hayır 0 |
+| Clef'in ve asistanın sorunlu bulduğu metin çiftlerinin kesişimi | 0 (Clef 3 çift, asistan 5 çift) |
 
 - **Metinler daha okunur oldu ama "kolay" olmadı.** Kazanç cümlelerin bölünmesinden geliyor; hukuk ve ekonomi terimleri yerinde kaldığı için puanlar "orta güçlükte" düzeyinde duruyor.
 - **Clef neredeyse her şeyi "korunmuş" saydı.** İşaretlediği üç çiftin üçünü de asistan sorunsuz buldu; asistanın işaretlediği beş çiftin hiçbirini Clef işaretlemedi.
-- **İnsan denetimi yapılmadı.** Planlanan insan işaretlemesini proje sahibi asistana bıraktı. Buradaki karşılaştırma iki yapay zekâ arasındadır; hangisinin haklı olduğunu göstermez.
+- **İnsan denetimi yapılmadı.** 30 metin çiftini (özgün ve sade) bir insan değil, projeyi birlikte geliştiren yapay zekâ asistanı değerlendirdi. Buradaki karşılaştırma iki yapay zekâ arasındadır; hangisinin haklı olduğunu göstermez. "Karar modeli insan okumasının yerini tutar mı" sorusu bu yüzden yanıtsız kaldı.
 
 Tam tablo ve sınırlar aşağıda, [Sonuçlar](#sonuçlar) bölümünde.
 
@@ -54,7 +54,7 @@ Model büyüklükleri EVREN'in model sayfasından alınmıştır.
 4. **Anlam korunumu, iki yönde.** Her metin 3-6 bilgi maddesine ayrılır ve Clef'e her madde için tek bir evet/hayır sorusu sorulur:
    - *Korunum:* özgün metnin maddesi sade metinde duruyor mu? Özgün metinlerin 139 maddesi referans olarak önceden yazıldı ([veri/maddeler.jsonl](veri/maddeler.jsonl)); sadeleştiren modelden bağımsızdır.
    - *Ekleme:* sade metnin maddesi özgün metinde var mı? Yoksa sade metin bilgi eklemiş demektir. Sade metnin maddelerini glm-5.3 çıkarır.
-5. **İnsan denetimi için araç.** [isaretle.py](isaretle.py) 30 çifti tek tek gösterir (terminalde ya da tarayıcıda düğmeli bir sayfada); değerlendirici Clef'in kararını görmeden "anlam korunmuş: evet / kısmen / hayır" diye işaretler. Bu ölçümde proje sahibi işaretlemeyi asistana bıraktı; kararlar "asistan değerlendirmesi" olarak ayrı kaydedildi ve ayrı raporlandı.
+5. **İnsan denetimi için araç.** [isaretle.py](isaretle.py) 30 çifti tek tek gösterir (terminalde ya da tarayıcıda düğmeli bir sayfada); değerlendirici Clef'in kararını görmeden "anlam korunmuş: evet / kısmen / hayır" diye işaretler. Bu ölçümde işaretlemeyi bir insan değil, yapay zekâ asistanı yaptı; kararlar "asistan değerlendirmesi" olarak ayrı kaydedildi ve ayrı raporlandı.
 6. **Rapor.** `python3 pilot.py rapor` bütün ölçümleri hesaplar ve [ciktilar/rapor.md](ciktilar/rapor.md) dosyasına metin bazında tablo yazar.
 7. **Sınamalar.** [tests/](tests) altındaki sınamalar Ateşman hesabını yayımlanmış değerlerle, istemciyi ve bütün akışı yerel bir sahte sunucuyla sınar; EVREN'e ya da Anahtar Zinciri'ne dokunmaz.
 
@@ -127,7 +127,9 @@ Ayrı bir sayım: özgün metinlerde rakamla yazılmış 57 sayının 56'sı sad
 
 ### Asistan değerlendirmesi (insan denetimi değil)
 
-Planda 30 çifti proje sahibinin okuyup işaretlemesi vardı ve araç bunun için hazırlandı. Proje sahibi işaretlemeyi asistana bıraktı. Aşağıdaki kararlar yapay zekâ asistanına (Claude) aittir; **bu bir insan denetimi değildir.** Asistan kararlarını işaretleme sayfası üzerinden, aynı soru ve ölçütle verdi ([ciktilar/asistan.jsonl](ciktilar/asistan.jsonl)); Clef'in sonuçlarını daha önce görmüştü.
+Planda 30 metin çiftini (özgün ve sade) bir insanın okuyup işaretlemesi vardı ve araç bunun için hazırlandı; bu ölçümde yapılmadı. Aşağıdaki kararlar yapay zekâ asistanına (Claude) aittir; **bu bir insan denetimi değildir.** Asistan kararlarını işaretleme sayfası üzerinden, bir insana sorulacak soru ve ölçütle verdi ([ciktilar/asistan.jsonl](ciktilar/asistan.jsonl)). Kararlar kör değildir: asistan Clef'in sonuçlarını daha önce görmüştü.
+
+Ölçüt: önemli bilgilerin hepsi doğru aktarılmış ve bilgi eklenmemişse **evet**; ana fikir duruyor ama bir bilgi eksik, bulanık ya da eklenmişse **kısmen**; önemli bir bilgi yanlışsa ya da ana fikir değişmişse **hayır**.
 
 | | Clef: evet | Clef: kısmen | Clef: hayır |
 |---|---|---|---|
@@ -135,7 +137,7 @@ Planda 30 çifti proje sahibinin okuyup işaretlemesi vardı ve araç bunun içi
 | **Asistan: kısmen** | 5 | 0 | 0 |
 | **Asistan: hayır** | 0 | 0 | 0 |
 
-- Aynı karar 30 çiftin 22'sinde. Cohen kappa -0,14: uyum şansla beklenenden iyi değil.
+- İki değerlendirici 30 çiftin 22'sinde aynı kararı verdi; bunların hepsi ikisinin de "evet" dediği çiftler. Cohen kappa -0,14: uyum şansla beklenenden iyi değil.
 - Sorunlu bulunan çiftler hiç kesişmiyor. Clef K02, Y02 ve D10'u; asistan K03, K09, T01, T03 ve D05'i işaretledi.
 
 Asistanın "kısmen" dediği beş çift ve notları:
@@ -201,7 +203,7 @@ Asistanın okurken gördüğü, karara yansıtmadığı küçük kusurlar da var
 Bu sonuçlar bir işaret olarak okunmalı, kanıt olarak değil.
 
 - **Küçük örnek, tek çalıştırma.** 30 kısa paragraf var ve her adım bir kez çalıştırıldı. Oranların belirsizliği büyüktür; glm-5.3 aynı girdiye başka bir çalıştırmada farklı çıktı verebilir.
-- **İnsan denetimi yok.** Sade metinlerin anlamı koruyup korumadığını bir insan okumadı. "Asistan değerlendirmesi" bir dil modelinin kararlarıdır ve Clef'in kararları kadar doğrulanmamıştır. Aynı asistan metinleri seçti, bilgi maddelerini yazdı ve kararlarını Clef'in sonuçlarını gördükten sonra, tek geçişte verdi. Kendi içinde de tutarsız: aynı "itibaren → sonra" kayması T01'de "kısmen", K08'de "evet" sayıldı.
+- **İnsan denetimi yok.** Sade metinlerin anlamı koruyup korumadığını bir insan okumadı. "Asistan değerlendirmesi" de bir dil modelinin kararlarıdır; doğruluğu bağımsız olarak sınanmadı. Aynı asistan metinleri seçti, bilgi maddelerini yazdı ve kararlarını Clef'in sonuçlarını gördükten sonra, tek geçişte verdi. Kendi içinde de tutarsız: aynı "itibaren → sonra" kayması T01'de "kısmen", K08'de "evet" sayıldı.
 - **Bilgi maddeleri gözden geçirilmedi.** Özgün metinlerin maddelerini yapay zekâ asistanı (Claude) yazdı; bir insan denetlemedi. Korunum ölçümü bu 3-6 maddeyle sınırlıdır: madde yapılmamış bir ayrıntı kaybolursa ölçüm bunu görmez. Ekleme yönünde maddeleri sadeleştiren modelin kendisi (glm-5.3) çıkardığı için kendi eklediği bir bilgiyi madde yapmayabilir.
 - **Clef eksik ile yanlışı ayırmaz.** Tek soru hem "bilgi yok" hem "bilgi çelişiyor" durumunu hayır sayar. 0,5 eşiği önceden seçildi; bu veride ne ayarlandı ne de doğrulandı.
 - **Ateşman yüzeysel bir ölçüdür.** Yalnızca cümle ve sözcük uzunluğuna bakar; kısa cümlelerle yazılmış yanlış bir metin de yüksek puan alır, terimin bilinip bilinmediği puana girmez. Sayım kuralları bu projenin seçimidir; başka araçlarla hesaplanmış puanlarla doğrudan karşılaştırılmamalıdır.
